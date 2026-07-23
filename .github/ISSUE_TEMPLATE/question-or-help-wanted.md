@@ -3,7 +3,6 @@ name: Question Or Help Wanted
 about: Send your question or describe what you need help for
 title: "[QUESTION]"
 labels: help wanted, pending, question
-assignees: raptatinha
 
 ---
 

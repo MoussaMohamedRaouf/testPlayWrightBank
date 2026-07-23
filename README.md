@@ -1,36 +1,81 @@
-# Playwright Bank Tests
+# Playwright Bank QA Automation
 
-Hi 👋🏽!
+This repository contains a Playwright end-to-end test suite for the QA Playground bank application.
 
-This project contains Playwright bank login and dashboard automation tests.
+## What it covers
 
-## Dependencies
+- Bank login page validation flows
+- Successful login flow
+- Locked/suspended account handling
+- Forgot password navigation
+- Dashboard page assertions
 
-- Playwright v1.33.0
-- Node v19.8.1
-- npm v9.6.5
-- VSCode 1.77.3 (Universal)
-- Applitools v1.17.0
+## Tech stack
 
-> Pre requirements: 
-- [Node setup](https://nodejs.dev/en/learn/how-to-install-nodejs/)
-- [VS Code setup](https://code.visualstudio.com/learn/get-started/basics)
-- [iTerm setup](https://iterm2.com/documentation-one-page.html)
+- Playwright Test
+- TypeScript
+- Node.js + npm
+- HTML reporter
 
-## Clone the project
+## Project target
 
-1. Clone this repository with Git;
-1. Install dependencies with `npm i`;
-1. Run the Playwright tests from the repository root.
+The suite is configured to run against the QA Playground bank environment by default, not a local app.
 
-## Instal the project
+## Setup
 
-On your terminal, type:
+1. Clone the repository.
+2. Install dependencies:
 
-1. `npm i`
+   ```bash
+   npm install
+   ```
 
-IMPORTANT: to run the tests from `main`, you'll need to setup your [.env](.env) following the [.env.example](.env.example), otherwise many tests will fail - this setup is explained in the Chapter 4 video. The recommendation is to access each branch (`git checkout [branchname]`) and run the tests from the branch.
+3. Run the tests from the repository root.
 
-___
+## Available scripts
 
-Happy Testing 🎭
+```bash
+npm run test:e2e
+npm run test:e2e:all
+npm run test:e2e:headed
+npm run test:e2e:ci
+npm run test:report
+```
+
+### Script meaning
+
+- `test:e2e` — runs the Chromium suite with HTML reporting
+- `test:e2e:all` — runs the full browser matrix: Chromium, Firefox, and WebKit
+- `test:e2e:headed` — runs the full browser matrix in headed mode
+- `test:e2e:ci` — CI-friendly cross-browser run with shard support
+- `test:report` — opens the last Playwright HTML report
+
+## Browser matrix
+
+The current Playwright config includes:
+
+- Chromium
+- Firefox
+- WebKit
+
+## Folder overview
+
+- `tests/` — end-to-end specs
+- `pages/` — page objects for login and dashboard flows
+- `test-data/` — reusable test data and credentials
+- `utils/` — environment helpers
+- `playwright.config.ts` — Playwright configuration
+
+## Notes
+
+- The suite is intentionally aligned to the QA bank application target.
+- The HTML report is enabled by default.
+- The report server is available via Playwright's built-in report viewer.
+
+## Example run
+
+```bash
+npm run test:e2e:all
+```
+
+This executes the full test suite across all configured browsers and generates an HTML report for review.

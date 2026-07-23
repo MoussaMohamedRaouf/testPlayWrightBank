@@ -1,0 +1,22 @@
+.DS_Store
+
+node_modules/
+/test-results/
+/playwright-report/
+/playwright/.cache/
+playwright/.auth/
+
+# Local environment overrides and secrets
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Keep the example env file tracked for teammates
+!.env.example
+
+# Common generated noise
+*.log
+coverage/
